@@ -1,0 +1,219 @@
+/* Asignar la fuente base para todo el cuerpo de la página (Formularios, textos, nav) */
+body {
+    font-family: 'Inter', sans-serif !important;
+    background-color: #fcfcfc;
+}
+
+/* Asignar la fuente elegante exclusivamente a los títulos principales */
+h1, p, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif !important;
+    color: #2c3e50;
+}
+/* --- Configuración del Sistema Masonry --- */
+.masonry-grid {
+    column-count: 1;
+    /* Mobile-First: 1 sola columna */
+    column-gap: 1.5rem;
+    width: 100%;
+}
+
+/* Breakpoints Responsivos fluidos */
+@media (min-width: 576px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 992px) {
+    .masonry-grid {
+        column-count: 3;
+    }
+}
+
+/* Elementos del Grid */
+.masonry-item {
+    break-inside: avoid;
+    /* Previene que la tarjeta se parta entre columnas */
+    margin-bottom: 1.5rem;
+    display: block;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 12px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.masonry-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Efecto de carga suave para Lazy Loading */
+.img-lazy {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    width: 100%;
+    height: auto;
+}
+
+.img-lazy.loaded {
+    opacity: 1;
+}
+
+
+/* Contenedor principal del deslizador */
+.promises-slider-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* El riel donde se deslizan las imágenes */
+.promises-slider-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    white-space: nowrap;
+    width: 100%;
+    padding: 10px;
+}
+
+/* Ocultar la barra de scroll horrible del navegador para mantener la elegancia */
+.promises-slider-container::-webkit-scrollbar {
+    display: none;
+}
+
+.promises-slider-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Tamaño de cada tarjeta de imagen (Cálculo matemático para mostrar 5 en pantalla) */
+.slider-card {
+    flex: 0 0 calc(20% - 12px);
+    /* 20% significa exactamente 5 imágenes en línea */
+    min-width: 180px;
+    /* Evita que en celulares se compriman demasiado */
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.slider-card:hover {
+    transform: scale(1.05);
+}
+
+.slider-card img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- NUEVOS BOTONES PERSONALIZADOS --- */
+.slider-control {
+    background-color: #4a5568;
+    /* Color gris espiritual/elegante que combina con SVGs */
+    color: #ffffff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Cambia este color hexadecimal por el tono exacto de tu paleta de imágenes */
+.slider-control:hover {
+    background-color: #2b6cb0;
+    /* Azul agradable al pasar el mouse */
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-control.prev {
+    left: -15px;
+}
+
+.slider-control.next {
+    right: -15px;
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 992px) {
+    .slider-card {
+        flex: 0 0 calc(33.33% - 10px);
+        /* Muestra 3 imágenes en tablets */
+    }
+}
+
+@media (max-width: 576px) {
+    .slider-card {
+        flex: 0 0 calc(50% - 10px);
+        /* Muestra 2 imágenes en celulares */
+    }
+}
+
+/* Fondo personalizado para la sección del formulario */
+.form-custom-bg {
+    /* El linear-gradient crea una capa blanca al 85% de opacidad para que el texto negro se lea PERFECTO */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+        url('../images/fondo_formulario.png');
+
+    background-size: cover;
+    /* Hace que la imagen cubra todo el contenedor sin deformarse */
+    background-position: center;
+    /* Centra la imagen de fondo */
+    background-repeat: no-repeat;
+    /* Evita que la imagen se duplique en mosaico */
+}
+
+/* Fondo personalizado para la barra de navegación */
+.nav-custom-bg {
+    background-image: url('../images/fondo_nav.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: all 0.3s ease;
+    /* Por si luego quieres añadir efectos al hacer scroll */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    /* Sombra sutil para despegar el nav del fondo */
+}
+
+/* --- BOTÓN PERSONALIZADO DEL FORMULARIO --- */
+.btn-form-custom {
+    background-color: #2a6f97;
+    /* El mismo azul elegante del carrusel */
+    color: #ffffff !important;
+    /* Texto blanco obligatorio */
+    border: 2px solid #2a6f97;
+    /* Borde del mismo color */
+    font-weight: 200;
+    transition: all 0.3s ease;
+    /* Animación suave al pasar el mouse */
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.btn-form-custom:hover {
+    background-color: #014f86;
+    /* Azul más oscuro e intenso */
+    border-color: #014f86;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    /* Pequeño salto hacia arriba muy profesional */
+    box-shadow: 0 4px 15px rgba(1, 79, 134, 0.3);
+    /* Sombra brillante */
+}
+
+/* Efecto al hacer clic (Active) */
+.btn-form-custom:active {
+    transform: translateY(0);
+}
